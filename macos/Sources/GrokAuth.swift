@@ -22,12 +22,17 @@ final class GrokAuth {
     private static func purgeLegacyWebKitData() {
         let fm = FileManager.default
         let home = fm.homeDirectoryForCurrentUser
-        let candidates = [
-            home.appendingPathComponent("Library/WebKit/com.blankspeaker.GRLD"),
-            home.appendingPathComponent("Library/HTTPStorages/com.blankspeaker.GRLD"),
-            home.appendingPathComponent("Library/HTTPStorages/com.blankspeaker.GRLD.binarycookies"),
-            home.appendingPathComponent("Library/Caches/com.blankspeaker.GRLD")
+        let ids = [
+            Bundle.main.bundleIdentifier ?? "com.twinforces.grld",
+            "com.blankspeaker.GRLD"
         ]
+        var candidates: [URL] = []
+        for id in ids {
+            candidates.append(home.appendingPathComponent("Library/WebKit/\(id)"))
+            candidates.append(home.appendingPathComponent("Library/HTTPStorages/\(id)"))
+            candidates.append(home.appendingPathComponent("Library/HTTPStorages/\(id).binarycookies"))
+            candidates.append(home.appendingPathComponent("Library/Caches/\(id)"))
+        }
         for url in candidates {
             try? fm.removeItem(at: url)
         }

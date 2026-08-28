@@ -1,8 +1,8 @@
 import AppKit
 import Foundation
 
-/// Checks the monorepo `Binaries/mac-latest.json` manifest and downloads
-/// `Binaries/GRLD-macOS-arm64.zip` directly when a newer version is available.
+/// GitHub self-update used by the unsigned upstream DMG.
+/// Not compiled into the Mac App Store target (App Store is the updater).
 enum AppUpdater {
     static let repoOwner = "blankspeaker"
     static let repoName = "Grok-Rate-Limit-Display"

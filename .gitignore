@@ -4,8 +4,10 @@
 
 # macOS builds (publish only via Binaries/)
 macos/dist/
+macos/DerivedData/
 **/*.xcuserstate
 **/xcuserdata/
+*.xcarchive
 
 # Android SDK / local machine
 android/local.properties

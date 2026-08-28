@@ -1462,7 +1462,7 @@ final class MenubarController: NSObject, NSMenuDelegate {
     private var isFreePlan = false
     private var isRefreshing = false
     private var loginWC: LoginWindowController?
-    private var supportNagWC: SupportNagWindowController?
+    private var creditsWC: CreditsWindowController?
     private var disclaimerWC: DisclaimerWindowController?
     /// 0 = current 7 days ending today; -1 = previous window, etc. Never positive.
     private var weekOffset: Int = 0
@@ -1495,16 +1495,6 @@ final class MenubarController: NSObject, NSMenuDelegate {
         set { UserDefaults.standard.set(newValue, forKey: "showUsedPercent") }
     }
 
-    /// Check GitHub for new releases and install automatically when enabled.
-    /// Default OFF so a bad update loop can't silently replace the running app.
-    private var autoUpdateEnabled: Bool {
-        get {
-            if UserDefaults.standard.object(forKey: "autoUpdateEnabled") == nil { return false }
-            return UserDefaults.standard.bool(forKey: "autoUpdateEnabled")
-        }
-        set { UserDefaults.standard.set(newValue, forKey: "autoUpdateEnabled") }
-    }
-
     /// Settings block in the menu: collapsed by default; remembers last choice.
     private var settingsExpanded: Bool {
         get {
@@ -1513,10 +1503,6 @@ final class MenubarController: NSObject, NSMenuDelegate {
         }
         set { UserDefaults.standard.set(newValue, forKey: "settingsExpanded") }
     }
-
-    private var updateTimer: Timer?
-    private var pendingUpdate: AppUpdater.ReleaseInfo?
-    private var updateStatus: String?
 
     func start() {
         if let button = statusItem.button {
@@ -1542,10 +1528,6 @@ final class MenubarController: NSObject, NSMenuDelegate {
         if let timer {
             RunLoop.main.add(timer, forMode: .common)
         }
-
-        // Auto-update check: on launch + once per day when enabled
-        scheduleUpdateChecks()
-        Task { await checkForUpdates(interactive: false) }
     }
 
     /// One-time third-party disclaimer on first run (centered gauge icon + copy).
@@ -1568,56 +1550,12 @@ final class MenubarController: NSObject, NSMenuDelegate {
         wc.show()
     }
 
-    /// First launch: optional support nag, then sign-in or refresh.
+    /// First launch: sign-in or refresh (no payment nag on the App Store edition).
     private func handleLaunch(signedIn: Bool) {
-        if SupportNagStore.shouldShow {
-            presentSupportNag { [weak self] in
-                guard let self else { return }
-                if signedIn {
-                    NSApp.setActivationPolicy(.accessory)
-                    Task { await self.refresh(force: false) }
-                } else {
-                    self.showLoginWindow()
-                }
-            }
-        } else if signedIn {
+        if signedIn {
             Task { await refresh(force: false) }
         } else {
             showLoginWindow()
-        }
-    }
-
-    private func presentSupportNag(then completion: @escaping () -> Void) {
-        // Avoid stacking multiple nags
-        if supportNagWC?.window?.isVisible == true {
-            supportNagWC?.onFinished = completion
-            WindowPlacement.centerOnPrimaryScreen(supportNagWC?.window)
-            supportNagWC?.window?.makeKeyAndOrderFront(nil)
-            return
-        }
-        NSApp.setActivationPolicy(.regular)
-        NSApp.activate(ignoringOtherApps: true)
-        let nag = SupportNagWindowController()
-        nag.onFinished = { [weak self] in
-            self?.supportNagWC = nil
-            // Stay regular if login will open next; accessory restored after login closes
-            completion()
-        }
-        supportNagWC = nag
-        nag.showWindow(nil)
-        WindowPlacement.centerOnPrimaryScreen(nag.window)
-        nag.window?.makeKeyAndOrderFront(nil)
-    }
-
-    private func scheduleUpdateChecks() {
-        updateTimer?.invalidate()
-        // Once per day while the menubar app is running (plus an immediate check on launch).
-        updateTimer = Timer.scheduledTimer(withTimeInterval: 24 * 60 * 60, repeats: true) { [weak self] _ in
-            guard self?.autoUpdateEnabled == true else { return }
-            Task { await self?.checkForUpdates(interactive: false) }
-        }
-        if let updateTimer {
-            RunLoop.main.add(updateTimer, forMode: .common)
         }
     }
 
@@ -1967,41 +1905,28 @@ final class MenubarController: NSObject, NSMenuDelegate {
 
             menu.addItem(settingsItem("Export History…", action: #selector(exportHistory)))
             menu.addItem(settingsItem("Import History…", action: #selector(importHistory)))
-
-            menu.addItem(NSMenuItem.separator())
-
-            // Updates (checks Binaries/mac-latest.json on the monorepo)
-            let autoUp = settingsItem("Auto-Update", action: #selector(toggleAutoUpdate))
-            autoUp.state = autoUpdateEnabled ? .on : .off
-            menu.addItem(autoUp)
-
-            if let pending = pendingUpdate {
-                menu.addItem(settingsItem("Install Update \(pending.tag)…", action: #selector(installPendingUpdate)))
-            } else {
-                menu.addItem(settingsItem("Check for Updates…", action: #selector(checkForUpdatesManual)))
-            }
-            if let updateStatus {
-                menu.addItem(settingsItem(updateStatus, action: nil, enabled: false))
-            }
         }
 
         menu.addItem(NSMenuItem.separator())
 
-        // Always visible support links
-        let donate = NSMenuItem(title: "Donate (Buy Me a Coffee)", action: #selector(openDonate), keyEquivalent: "")
-        donate.target = self
-        donate.isEnabled = true
-        menu.addItem(donate)
-
-        let subscribe = NSMenuItem(title: "Subscribe on X (@blankspeaker)", action: #selector(openSubscribe), keyEquivalent: "")
-        subscribe.target = self
-        subscribe.isEnabled = true
-        menu.addItem(subscribe)
+        let credits = NSMenuItem(title: "Credits…", action: #selector(openCredits), keyEquivalent: "")
+        credits.target = self
+        credits.isEnabled = true
+        menu.addItem(credits)
 
         let author = NSMenuItem(title: "by @blankspeaker", action: #selector(openAuthor), keyEquivalent: "")
         author.target = self
         author.isEnabled = true
         menu.addItem(author)
+
+        let original = NSMenuItem(
+            title: "Original project on GitHub",
+            action: #selector(openOriginalGitHub),
+            keyEquivalent: ""
+        )
+        original.target = self
+        original.isEnabled = true
+        menu.addItem(original)
 
         menu.addItem(NSMenuItem.separator())
 
@@ -2013,7 +1938,7 @@ final class MenubarController: NSObject, NSMenuDelegate {
         // True bottom line: app name + version (always visible; do not use a
         // disabled blank-looking row). Bundle version so it matches the binary.
         let ver = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-            ?? AppUpdater.currentVersion
+            ?? "1.0.6"
         let appFooter = NSMenuItem(
             title: "Grok Rate Limit Display \(ver)",
             action: #selector(noop),
@@ -2058,13 +1983,7 @@ final class MenubarController: NSObject, NSMenuDelegate {
     }
 
     @objc private func openSignIn() {
-        if SupportNagStore.shouldShow {
-            presentSupportNag { [weak self] in
-                self?.showLoginWindow()
-            }
-        } else {
-            showLoginWindow()
-        }
+        showLoginWindow()
     }
 
     private func showLoginWindow() {
@@ -2097,8 +2016,6 @@ final class MenubarController: NSObject, NSMenuDelegate {
         guard alert.runModal() == .alertFirstButtonReturn else { return }
 
         GrokAuth.shared.clear()
-        // Allow support nag again after a future sign-in
-        SupportNagStore.resetOnSignOut()
         lastUsage = nil
         lastError = nil
         isFreePlan = false
@@ -2251,106 +2168,23 @@ final class MenubarController: NSObject, NSMenuDelegate {
         }
     }
 
-    @objc private func openDonate() {
-        if let url = URL(string: "https://buymeacoffee.com/blank_speaker") {
-            NSWorkspace.shared.open(url)
-        }
-    }
-
-    @objc private func openSubscribe() {
-        if let url = URL(string: "https://x.com/blankspeaker/creator-subscriptions/subscribe") {
-            NSWorkspace.shared.open(url)
-        }
-    }
-
     @objc private func openAuthor() {
         if let url = URL(string: "https://x.com/intent/follow?screen_name=blankspeaker") {
             NSWorkspace.shared.open(url)
         }
     }
 
-
-    @objc private func toggleAutoUpdate() {
-        autoUpdateEnabled.toggle()
-        if autoUpdateEnabled {
-            Task { await checkForUpdates(interactive: false) }
+    @objc private func openOriginalGitHub() {
+        if let url = URL(string: "https://github.com/blankspeaker/Grok-Rate-Limit-Display") {
+            NSWorkspace.shared.open(url)
         }
-        rebuildMenu()
     }
 
-    @objc private func checkForUpdatesManual() {
-        Task { await checkForUpdates(interactive: true) }
-    }
-
-    @objc private func installPendingUpdate() {
-        guard let pending = pendingUpdate else { return }
-        Task { await performInstall(pending) }
-    }
-
-    private func checkForUpdates(interactive: Bool) async {
-        if interactive {
-            await MainActor.run {
-                updateStatus = "Checking for updates…"
-                rebuildMenu()
-            }
+    @objc private func openCredits() {
+        if creditsWC == nil {
+            creditsWC = CreditsWindowController()
         }
-        do {
-            if let release = try await AppUpdater.checkForUpdate() {
-                await MainActor.run {
-                    pendingUpdate = release
-                    updateStatus = "Update \(release.tag) available"
-                    rebuildMenu()
-                }
-                // Manual check always shows a dialog (auto-install only for background checks).
-                if interactive {
-                    await MainActor.run {
-                        let alert = NSAlert()
-                        alert.messageText = "Update \(release.tag) available"
-                        alert.informativeText =
-                            "You have \(AppUpdater.currentVersion). Install the latest from GitHub?"
-                        alert.addButton(withTitle: "Install")
-                        alert.addButton(withTitle: "Later")
-                        presentAlertModal(alert) { [weak self] resp in
-                            if resp == .alertFirstButtonReturn {
-                                Task { await self?.performInstall(release) }
-                            }
-                        }
-                    }
-                } else if autoUpdateEnabled {
-                    await performInstall(release)
-                }
-            } else {
-                await MainActor.run {
-                    pendingUpdate = nil
-                    updateStatus = "Up to date (v\(AppUpdater.currentVersion))"
-                    rebuildMenu()
-                    if interactive {
-                        let alert = NSAlert()
-                        alert.messageText = "You're up to date"
-                        alert.informativeText =
-                            "Grok Rate Limit Display \(AppUpdater.currentVersion) is the latest version on GitHub."
-                        alert.addButton(withTitle: "OK")
-                        presentAlertModal(alert)
-                    } else {
-                        updateStatus = nil
-                        rebuildMenu()
-                    }
-                }
-            }
-        } catch {
-            await MainActor.run {
-                updateStatus = "Update check failed"
-                rebuildMenu()
-                if interactive {
-                    let alert = NSAlert()
-                    alert.messageText = "Update check failed"
-                    alert.informativeText = error.localizedDescription
-                    alert.alertStyle = .warning
-                    alert.addButton(withTitle: "OK")
-                    presentAlertModal(alert)
-                }
-            }
-        }
+        creditsWC?.show()
     }
 
     /// Menubar apps are LSUIElement; activate briefly so NSAlert is visible.
@@ -2360,21 +2194,6 @@ final class MenubarController: NSObject, NSMenuDelegate {
         let resp = alert.runModal()
         NSApp.setActivationPolicy(.accessory)
         handler?(resp)
-    }
-
-    private func performInstall(_ release: AppUpdater.ReleaseInfo) async {
-        await MainActor.run {
-            updateStatus = "Installing \(release.tag)…"
-            rebuildMenu()
-        }
-        do {
-            try await AppUpdater.installAndRelaunch(release)
-        } catch {
-            await MainActor.run {
-                updateStatus = "Install failed: \(error.localizedDescription)"
-                rebuildMenu()
-            }
-        }
     }
 
     @objc private func quit() {

@@ -1,0 +1,331 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E1CD3BEAA64847A7BCD2D053 /* BillingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DCE88E808043DEA23B4EB5 /* BillingClient.swift */; };
+		FEAB87D1395C42668D1E674D /* CreditsWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 290032FAE73F4E05A82C7FC7 /* CreditsWindow.swift */; };
+		E52653AA16D84B219784D83F /* DeviceAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9305303B804AFC8FFA9A29 /* DeviceAuth.swift */; };
+		2097EC06B759482291D2761C /* DisclaimerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 494070F3830447F0BD4F1358 /* DisclaimerWindow.swift */; };
+		0C252416253043F38CFBDE22 /* GaugeIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753433B0619743D38917FB59 /* GaugeIcon.swift */; };
+		3857BF01DD384FF6AD70BE5A /* GrokAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9DF94B873F42D7A4274618 /* GrokAuth.swift */; };
+		E9029AE7B45A4D39910D5CC5 /* GrokDirectClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85410C441584AB399EEBDA3 /* GrokDirectClient.swift */; };
+		82B3AF8F46E44DDE83A2E1F8 /* LoginWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 533D73986EE5486FBAAAD262 /* LoginWindow.swift */; };
+		E4AA3A87E39D407AB77406B8 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8E9A033F26414393F2A59B /* main.swift */; };
+		6B2F87BFE0C043AEA635FC48 /* MenubarUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF39B8DFD81248F889E1297C /* MenubarUI.swift */; };
+		4EE756BC2C38450FA8C84BA1 /* OidcSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F79ABEE9B3CD4808B9FFE6C3 /* OidcSession.swift */; };
+		D2B675BC8897472597B004DB /* WindowPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9573E8384C334214A618675A /* WindowPlacement.swift */; };
+		940BBEDAD963497798ECB3E0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 74927C927D5046D199C102E5 /* Assets.xcassets */; };
+		72943C88221B4A3CA3272434 /* GaugeLogo.png in Resources */ = {isa = PBXBuildFile; fileRef = A69A7C931D6541DB97512EFB /* GaugeLogo.png */; };
+		974C4FCA868145E9A47448FF /* DisclaimerIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 83FBE1A74EDC47DCB1128A0F /* DisclaimerIcon.png */; };
+		F0B0491A012944D0B5CE9833 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 22006D9411174BEEA7733F2B /* PrivacyInfo.xcprivacy */; };
+		F8D053C555B542A996B9174D /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A61D7F8C0D947F696379438 /* AppKit.framework */; };
+		9B922D39860D4044ABBF4590 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4ABA639E410C44EA87858183 /* Foundation.framework */; };
+		5A73DE9AE9D84BC5B115A003 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FC37DFC9729E40E8B8382ED6 /* Security.framework */; };
+		AD64B7F51080404D802F1919 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53A4EB38791C45EF8522A217 /* ServiceManagement.framework */; };
+		B48562BA679B4C7BB1718711 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0E95F609AA2D4AEC974DF24A /* UniformTypeIdentifiers.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E8DCE88E808043DEA23B4EB5 /* BillingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingClient.swift; sourceTree = "<group>"; };
+		290032FAE73F4E05A82C7FC7 /* CreditsWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditsWindow.swift; sourceTree = "<group>"; };
+		8E9305303B804AFC8FFA9A29 /* DeviceAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceAuth.swift; sourceTree = "<group>"; };
+		494070F3830447F0BD4F1358 /* DisclaimerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisclaimerWindow.swift; sourceTree = "<group>"; };
+		753433B0619743D38917FB59 /* GaugeIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GaugeIcon.swift; sourceTree = "<group>"; };
+		4E9DF94B873F42D7A4274618 /* GrokAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokAuth.swift; sourceTree = "<group>"; };
+		C85410C441584AB399EEBDA3 /* GrokDirectClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokDirectClient.swift; sourceTree = "<group>"; };
+		533D73986EE5486FBAAAD262 /* LoginWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginWindow.swift; sourceTree = "<group>"; };
+		3D8E9A033F26414393F2A59B /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		EF39B8DFD81248F889E1297C /* MenubarUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenubarUI.swift; sourceTree = "<group>"; };
+		F79ABEE9B3CD4808B9FFE6C3 /* OidcSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OidcSession.swift; sourceTree = "<group>"; };
+		9573E8384C334214A618675A /* WindowPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowPlacement.swift; sourceTree = "<group>"; };
+		74927C927D5046D199C102E5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A69A7C931D6541DB97512EFB /* GaugeLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GaugeLogo.png; sourceTree = "<group>"; };
+		83FBE1A74EDC47DCB1128A0F /* DisclaimerIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DisclaimerIcon.png; sourceTree = "<group>"; };
+		22006D9411174BEEA7733F2B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B1986CC33D0F491F99A38037 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7B05B87418E445418CFFD169 /* GRLD.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GRLD.entitlements; sourceTree = "<group>"; };
+		C082F7A8BBCB45A1A2CBF192 /* Grok Rate Limit Display.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Grok Rate Limit Display.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A61D7F8C0D947F696379438 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		4ABA639E410C44EA87858183 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		FC37DFC9729E40E8B8382ED6 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		53A4EB38791C45EF8522A217 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
+		0E95F609AA2D4AEC974DF24A /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3013B7497F474A65A7B33FFD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8D053C555B542A996B9174D /* AppKit.framework in Frameworks */,
+				9B922D39860D4044ABBF4590 /* Foundation.framework in Frameworks */,
+				5A73DE9AE9D84BC5B115A003 /* Security.framework in Frameworks */,
+				AD64B7F51080404D802F1919 /* ServiceManagement.framework in Frameworks */,
+				B48562BA679B4C7BB1718711 /* UniformTypeIdentifiers.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4A026A0C9B574103A2DCC3CE = {
+			isa = PBXGroup;
+			children = (
+				6C1A411D47384418A39B41B7 /* Sources */,
+				981BD0691D3F4609BE015383 /* Resources */,
+				74927C927D5046D199C102E5 /* Assets.xcassets */,
+				B1986CC33D0F491F99A38037 /* Info.plist */,
+				7B05B87418E445418CFFD169 /* GRLD.entitlements */,
+				22006D9411174BEEA7733F2B /* PrivacyInfo.xcprivacy */,
+				D1ABA4D6289E4B0288CF50CF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6C1A411D47384418A39B41B7 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				E8DCE88E808043DEA23B4EB5 /* BillingClient.swift */,
+				290032FAE73F4E05A82C7FC7 /* CreditsWindow.swift */,
+				8E9305303B804AFC8FFA9A29 /* DeviceAuth.swift */,
+				494070F3830447F0BD4F1358 /* DisclaimerWindow.swift */,
+				753433B0619743D38917FB59 /* GaugeIcon.swift */,
+				4E9DF94B873F42D7A4274618 /* GrokAuth.swift */,
+				C85410C441584AB399EEBDA3 /* GrokDirectClient.swift */,
+				533D73986EE5486FBAAAD262 /* LoginWindow.swift */,
+				3D8E9A033F26414393F2A59B /* main.swift */,
+				EF39B8DFD81248F889E1297C /* MenubarUI.swift */,
+				F79ABEE9B3CD4808B9FFE6C3 /* OidcSession.swift */,
+				9573E8384C334214A618675A /* WindowPlacement.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		981BD0691D3F4609BE015383 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A69A7C931D6541DB97512EFB /* GaugeLogo.png */,
+				83FBE1A74EDC47DCB1128A0F /* DisclaimerIcon.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D1ABA4D6289E4B0288CF50CF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C082F7A8BBCB45A1A2CBF192 /* Grok Rate Limit Display.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C042187955374720B2FAD9CF /* GRLD */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7D7110C395644989D81857E /* Build configuration list for PBXNativeTarget "GRLD" */;
+			buildPhases = (
+				0DFD1CB10EBB4E218657F287 /* Sources */,
+				3013B7497F474A65A7B33FFD /* Frameworks */,
+				3620CE6728FA49C8B5F42C4C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GRLD;
+			productName = "Grok Rate Limit Display";
+			productReference = C082F7A8BBCB45A1A2CBF192 /* Grok Rate Limit Display.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		18309C1BF5B64B5FA8B88759 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C042187955374720B2FAD9CF = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 92781A90625E4F289C14B064 /* Build configuration list for PBXProject "GRLD" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4A026A0C9B574103A2DCC3CE;
+			productRefGroup = D1ABA4D6289E4B0288CF50CF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C042187955374720B2FAD9CF /* GRLD */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3620CE6728FA49C8B5F42C4C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				940BBEDAD963497798ECB3E0 /* Assets.xcassets in Resources */,
+				72943C88221B4A3CA3272434 /* GaugeLogo.png in Resources */,
+				974C4FCA868145E9A47448FF /* DisclaimerIcon.png in Resources */,
+				F0B0491A012944D0B5CE9833 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0DFD1CB10EBB4E218657F287 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1CD3BEAA64847A7BCD2D053 /* BillingClient.swift in Sources */,
+				FEAB87D1395C42668D1E674D /* CreditsWindow.swift in Sources */,
+				E52653AA16D84B219784D83F /* DeviceAuth.swift in Sources */,
+				2097EC06B759482291D2761C /* DisclaimerWindow.swift in Sources */,
+				0C252416253043F38CFBDE22 /* GaugeIcon.swift in Sources */,
+				3857BF01DD384FF6AD70BE5A /* GrokAuth.swift in Sources */,
+				E9029AE7B45A4D39910D5CC5 /* GrokDirectClient.swift in Sources */,
+				82B3AF8F46E44DDE83A2E1F8 /* LoginWindow.swift in Sources */,
+				E4AA3A87E39D407AB77406B8 /* main.swift in Sources */,
+				6B2F87BFE0C043AEA635FC48 /* MenubarUI.swift in Sources */,
+				4EE756BC2C38450FA8C84BA1 /* OidcSession.swift in Sources */,
+				D2B675BC8897472597B004DB /* WindowPlacement.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D2C0B50BB1FA4E44B4A9E915 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A188B52A3AA34C8F81127A75 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		989CAA050B01431BB1B8F4B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GRLD.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = G34SYM3XGA;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				EXECUTABLE_NAME = GRLD;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.twinforces.grld;
+				PRODUCT_NAME = "Grok Rate Limit Display";
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A401769E3C21464F8C2E8D6E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GRLD.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = G34SYM3XGA;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				EXECUTABLE_NAME = GRLD;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.twinforces.grld;
+				PRODUCT_NAME = "Grok Rate Limit Display";
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		92781A90625E4F289C14B064 /* Build configuration list for PBXProject "GRLD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D2C0B50BB1FA4E44B4A9E915 /* Debug */,
+				A188B52A3AA34C8F81127A75 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7D7110C395644989D81857E /* Build configuration list for PBXNativeTarget "GRLD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				989CAA050B01431BB1B8F4B8 /* Debug */,
+				A401769E3C21464F8C2E8D6E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 18309C1BF5B64B5FA8B88759 /* Project object */;
+}

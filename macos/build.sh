@@ -37,8 +37,9 @@ if [[ -f "$ROOT/Resources/AppIcon-1024.png" ]]; then
 fi
 chmod +x "$MACOS/$EXEC_NAME"
 
+# Local debug only (ad-hoc). App Store builds use macos/GRLD.xcodeproj.
 codesign --force --deep --sign - \
-  --identifier "com.blankspeaker.GRLD" \
+  --identifier "com.twinforces.grld" \
   "$APP_DIR" 2>/dev/null || true
 
 echo "Built: $APP_DIR"

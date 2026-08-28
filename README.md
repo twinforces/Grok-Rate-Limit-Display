@@ -1,8 +1,9 @@
 # Grok Rate Limit Display (GRLD)
 
-**Version 1.0.5** — macOS menu bar + Android status notification for your **weekly SuperGrok usage**.
+**Mac App Store edition 1.0.6** — signed and published by Pierce Wetter (Twinforces).  
+Original app by [@blankspeaker](https://x.com/blankspeaker) ([upstream](https://github.com/blankspeaker/Grok-Rate-Limit-Display), MIT).
 
-By [@blankspeaker](https://x.com/blankspeaker).
+macOS menu bar + Android status notification for your **weekly SuperGrok usage**.
 
 ![macOS](https://img.shields.io/badge/macOS-13%2B%20Apple%20Silicon-blue)
 ![Android](https://img.shields.io/badge/Android-8%2B-green)
@@ -14,7 +15,7 @@ By [@blankspeaker](https://x.com/blankspeaker).
 
 ### macOS
 
-Menu bar popup with weekly usage, category breakdown, daily chart, and **Before Reset** legend — plus settings (categories in menu bar, bar graph, auto-update, import/export history).
+Menu bar popup with weekly usage, category breakdown, daily chart, and **Before Reset** legend — plus settings (categories in menu bar, bar graph, import/export history). Updates come from the App Store.
 
 <p align="center">
   <img src="docs/screenshots/macos-main.png" alt="macOS — Weekly SuperGrok Limit menu" width="360" />
@@ -49,14 +50,13 @@ If sign-in says there were too many attempts, wait a minute and try once more.
 
 ## Install — macOS (Apple Silicon)
 
-1. Download **[GRLD-macOS-arm64.dmg](https://github.com/blankspeaker/Grok-Rate-Limit-Display/raw/main/Binaries/GRLD-macOS-arm64.dmg)**
-2. Open the DMG → drag **Grok Rate Limit Display** to Applications
-3. Open from Applications (if Gatekeeper blocks: **right-click → Open**)
-4. Sign in from the menu bar
+This fork is the **Mac App Store** edition (`com.twinforces.grld`). After it ships, install from the App Store.
+
+Until then, build from source with Xcode (`macos/GRLD.xcodeproj`) or the local debug script (`macos/build.sh`). See [macos/README.md](macos/README.md) and [docs/APPSTORE.md](docs/APPSTORE.md).
+
+The original unsigned DMG remains on the [upstream repo](https://github.com/blankspeaker/Grok-Rate-Limit-Display).
 
 Requires **macOS 13+** and **Apple Silicon (arm64)**.
-
-Optional: **Auto-Update** in the app menu checks this repo’s `Binaries/mac-latest.json`.
 
 ## Install — Android
 
@@ -92,7 +92,7 @@ This project is **not** published on Google Play. Use at your own risk.
 | Category breakdown | ✓ | ✓ |
 | Daily history chart | ✓ | ✓ |
 | Browser sign-in | ✓ | ✓ |
-| Auto-update from this repo | ✓ | use `adb install -r` |
+| App Store / signed updates | ✓ (this fork) | use `adb install -r` |
 
 ## Repository layout
 
@@ -111,7 +111,7 @@ Grok-Rate-Limit-Display/
 - **macOS:** [macos/README.md](macos/README.md)
 - **Android:** [android/README.md](android/README.md)
 
-Release signing keys are never committed. Maintainers keep keystores outside the tree (e.g. `~/.grld/`).
+Release signing keys are never committed. The Mac App Store target uses Apple Distribution for team `G34SYM3XGA`. Android keystores stay outside the tree (e.g. `~/.grld/`).
 
 ## Privacy
 

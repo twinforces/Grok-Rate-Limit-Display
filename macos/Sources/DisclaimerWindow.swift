@@ -6,7 +6,7 @@ final class DisclaimerWindowController: NSWindowController {
 
     convenience init() {
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 420, height: 340),
+            contentRect: NSRect(x: 0, y: 0, width: 420, height: 400),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
@@ -53,6 +53,8 @@ final class DisclaimerWindowController: NSWindowController {
 
         let body = NSTextField(wrappingLabelWithString: """
         This is an open-source, third-party tool with no affiliation, support, or endorsement by SpaceXAI, X, or Grok.
+
+        Original app by @blankspeaker (MIT). This Mac App Store edition is signed and published by Pierce Wetter (Twinforces).
 
         Use at your own risk.
         """)

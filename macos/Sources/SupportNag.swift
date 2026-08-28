@@ -2,6 +2,9 @@ import AppKit
 
 // MARK: - Persistence
 
+/// Buy Me a Coffee / X Subscribe nag from the upstream GitHub app.
+/// Not compiled into the Mac App Store target (guideline 3.1.1).
+///
 /// Controls when the support / tip nag appears.
 ///
 /// - **I already have** → never again until sign-out
