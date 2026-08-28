@@ -72,12 +72,7 @@ Need (team G34SYM3XGA):
 
 Create in Xcode → Settings → Accounts → Manage Certificates, or developer.apple.com.
 
-**Current blocker (2026-08-28):** a Release archive of this project succeeds, but MAS export fails until those two items exist:
-
-- `error: exportArchive No signing certificate "Mac Installer Distribution" found`
-- `error: exportArchive No profiles for 'com.twinforces.grld' were found`
-
-After you create them (Xcode can mint the installer cert and Mac App Store profile once you are signed into team G34SYM3XGA), re-run the export command below. The local Debug/Release archive currently signs with **Apple Development**; export re-signs with **Apple Distribution**.
+Certificates and the Mac App Store profile for `com.twinforces.grld` now exist (created 2026-08-28 via `xcodebuild -allowProvisioningUpdates`). Export without that flag still reports “No profiles for com.twinforces.grld” if Xcode has not downloaded the profile locally. Always pass `-allowProvisioningUpdates` on archive and export.
 
 ## Archive
 
@@ -86,11 +81,14 @@ cd macos
 xcodebuild -project GRLD.xcodeproj -scheme GRLD \
   -configuration Release -destination "generic/platform=macOS" \
   archive -archivePath dist/GRLD.xcarchive \
-  DEVELOPMENT_TEAM=G34SYM3XGA
+  DEVELOPMENT_TEAM=G34SYM3XGA \
+  -allowProvisioningUpdates
 
 xcodebuild -exportArchive -archivePath dist/GRLD.xcarchive \
   -exportOptionsPlist ExportOptions-MAS.plist \
-  -exportPath dist/mas
+  -exportPath dist/mas \
+  DEVELOPMENT_TEAM=G34SYM3XGA \
+  -allowProvisioningUpdates
 ```
 
 Then upload the exported `.pkg` with Transporter or Organizer → Distribute App.

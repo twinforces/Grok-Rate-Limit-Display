@@ -24,7 +24,9 @@ xcodebuild -project GRLD.xcodeproj -scheme GRLD \
 
 xcodebuild -exportArchive -archivePath dist/GRLD.xcarchive \
   -exportOptionsPlist ExportOptions-MAS.plist \
-  -exportPath dist/mas
+  -exportPath dist/mas \
+  DEVELOPMENT_TEAM=G34SYM3XGA \
+  -allowProvisioningUpdates
 ```
 
 See [docs/APPSTORE.md](../docs/APPSTORE.md) for Connect listing copy, review notes, and certificates.
