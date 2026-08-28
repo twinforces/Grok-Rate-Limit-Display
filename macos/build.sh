@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
-# Build "Grok Rate Limit Display.app" for macOS
+# Build "Grok Rate Limit Display.app" for GitHub (Developer ID + notarize).
+# Keeps Buy Me a Coffee / X Subscribe. Not the Mac App Store binary.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-# Finder / Dock / Applications name
 PRODUCT_NAME="Grok Rate Limit Display"
-# Binary name inside Contents/MacOS (no spaces; matches CFBundleExecutable)
 EXEC_NAME="GRLD"
+BUNDLE_ID="com.blankspeaker.GRLD"
 APP_DIR="$ROOT/dist/${PRODUCT_NAME}.app"
 CONTENTS="$APP_DIR/Contents"
 MACOS="$CONTENTS/MacOS"
 RES="$CONTENTS/Resources"
+ENTITLEMENTS="$ROOT/GRLD-Direct.entitlements"
+TEAM="G34SYM3XGA"
+
+# Prefer Developer ID (Gatekeeper). Fall back only for local --dev builds.
+DEV_ID_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null \
+  | awk -F'"' '/Developer ID Application/ { print $2; exit }')"
 
 rm -rf "$APP_DIR"
 mkdir -p "$MACOS" "$RES"
@@ -31,19 +37,33 @@ fi
 if [[ -f "$ROOT/Resources/AppIcon.icns" ]]; then
   cp "$ROOT/Resources/AppIcon.icns" "$RES/AppIcon.icns"
 fi
-if [[ -f "$ROOT/Resources/AppIcon-1024.png" ]]; then
-  sips -z 256 256 "$ROOT/Resources/AppIcon-1024.png" --out "$RES/AppIcon.png" >/dev/null 2>&1 || \
-    cp "$ROOT/Resources/DisclaimerIcon.png" "$RES/AppIcon.png" 2>/dev/null || true
-fi
 chmod +x "$MACOS/$EXEC_NAME"
 
-codesign --force --deep --sign - \
-  --identifier "com.blankspeaker.GRLD" \
-  "$APP_DIR" 2>/dev/null || true
+# codesign --deep is deprecated; sign the bundle after contents are in place.
+if [[ "${1:-}" == "--dev" ]]; then
+  echo "Signing ad-hoc (local debug)…"
+  codesign --force --sign - --identifier "$BUNDLE_ID" "$APP_DIR"
+elif [[ -n "${DEV_ID_IDENTITY:-}" ]]; then
+  echo "Signing with ${DEV_ID_IDENTITY}…"
+  codesign --force --options runtime --timestamp \
+    --identifier "$BUNDLE_ID" \
+    --entitlements "$ENTITLEMENTS" \
+    --sign "$DEV_ID_IDENTITY" \
+    "$APP_DIR"
+  codesign --verify --verbose=2 "$APP_DIR"
+else
+  echo "No Developer ID Application certificate in the keychain." >&2
+  echo "Xcode → Settings → Accounts → G34SYM3XGA → Manage Certificates → Developer ID Application" >&2
+  echo "Or pass --dev for an unsigned local build." >&2
+  exit 1
+fi
 
 echo "Built: $APP_DIR"
 
-# Optional packaging: ./build.sh --package  → zip + drag-to-Applications DMG
-if [[ "${1:-}" == "--package" ]]; then
-  "$ROOT/package.sh"
-fi
+case "${1:-}" in
+  --package) "$ROOT/package.sh" ;;
+  --notarize)
+    "$ROOT/notarize.sh"
+    "$ROOT/package.sh"
+    ;;
+esac

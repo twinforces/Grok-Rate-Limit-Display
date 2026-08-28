@@ -1,65 +1,37 @@
-# GRLD — macOS source
+# GRLD — macOS source (GitHub signed / notarized)
 
-**Version 1.0.0** · Menu bar app for weekly SuperGrok usage.
+**Version 1.0.6** · Same app as [@blankspeaker](https://github.com/blankspeaker/Grok-Rate-Limit-Display)’s MIT original, including Buy Me a Coffee and X Subscribe.
 
-Parent repo: [Grok-Rate-Limit-Display](https://github.com/blankspeaker/Grok-Rate-Limit-Display)
+This branch is **not** the Mac App Store binary. Gatekeeper is fixed with **Developer ID + notarization**. Bundle ID stays `com.blankspeaker.GRLD` so existing installs and auto-update can replace the unsigned DMG.
+
+Signed by Pierce Wetter (team `G34SYM3XGA`). Original author remains blankspeaker.
 
 ## Requirements
 
 - macOS 13+
 - Apple Silicon (arm64)
-- Xcode Command Line Tools: `xcode-select --install`
+- **Developer ID Application** certificate (Xcode → Settings → Accounts → Manage Certificates)
+- Notary credentials once: `xcrun notarytool store-credentials grld-notary --apple-id YOU --team-id G34SYM3XGA`
 
-## Build (dev)
-
-```bash
-cd macos
-./build.sh
-open "dist/Grok Rate Limit Display.app"
-```
-
-## Package release artifacts
+## Release (signed + notarized DMG/zip)
 
 ```bash
 cd macos
-./build.sh --package
+./build.sh --notarize
+# → dist/Grok Rate Limit Display.app (stapled)
 # → dist/GRLD-macOS-arm64.zip
 # → dist/GRLD-macOS-arm64.dmg
+
+cp dist/GRLD-macOS-arm64.{zip,dmg} ../Binaries/
+# edit ../Binaries/mac-latest.json → "version": "1.0.6"
 ```
 
-Copy into the monorepo `Binaries/` folder and bump `Binaries/mac-latest.json`:
+Auto-update still reads blankspeaker’s `Binaries/mac-latest.json` until he points that file at the new zip. The updater **does not** ad-hoc resign (that would strip Developer ID).
+
+## Local debug (ad-hoc)
 
 ```bash
-cp dist/GRLD-macOS-arm64.{zip,dmg} ../Binaries/
-# edit ../Binaries/mac-latest.json → "version": "x.y.z"
+cd macos
+./build.sh --dev
+open "dist/Grok Rate Limit Display.app"
 ```
-
-## Version
-
-Set in `Info.plist`:
-
-- `CFBundleShortVersionString` → **1.0.0** (user-facing)
-- `CFBundleVersion` → build number
-
-## Auto-update
-
-`Sources/AppUpdater.swift` polls:
-
-`https://raw.githubusercontent.com/blankspeaker/Grok-Rate-Limit-Display/main/Binaries/mac-latest.json`
-
-and downloads the zip named there (default:  
-`…/raw/main/Binaries/GRLD-macOS-arm64.zip`).
-
-## Layout
-
-```
-macos/
-├── Sources/          Swift sources
-├── Resources/        Icons (Lucide-style gauge)
-├── Info.plist
-├── build.sh
-├── package.sh
-└── dist/             Local build output (not committed)
-```
-
-Do **not** commit `dist/`, session cookies, or absolute machine paths in shipping binaries.

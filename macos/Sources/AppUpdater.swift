@@ -189,7 +189,7 @@ enum AppUpdater {
           rm -rf "\(legacy.path)"
           ditto "\(stickyApp.path)" "\(target.path)"
           xattr -dr com.apple.quarantine "\(target.path)" 2>/dev/null || true
-          codesign --force --deep --sign - --identifier "com.blankspeaker.GRLD" "\(target.path)" 2>/dev/null || true
+          # Keep the Developer ID + notarized signature from the zip. Do not ad-hoc resign.
           echo "installed version: $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "\(target.path)/Contents/Info.plist" 2>/dev/null || echo '?')"
           open "\(target.path)"
           rm -rf "\(sticky.path)"

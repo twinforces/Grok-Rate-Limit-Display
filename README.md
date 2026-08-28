@@ -1,8 +1,8 @@
 # Grok Rate Limit Display (GRLD)
 
-**Version 1.0.5** — macOS menu bar + Android status notification for your **weekly SuperGrok usage**.
+**GitHub signed edition 1.0.6** — Developer ID + notarized Mac build of [@blankspeaker](https://x.com/blankspeaker)’s original (MIT), including Buy Me a Coffee and X Subscribe. Not the Mac App Store binary.
 
-By [@blankspeaker](https://x.com/blankspeaker).
+**Version 1.0.5** upstream — macOS menu bar + Android status notification for your **weekly SuperGrok usage**.
 
 ![macOS](https://img.shields.io/badge/macOS-13%2B%20Apple%20Silicon-blue)
 ![Android](https://img.shields.io/badge/Android-8%2B-green)
